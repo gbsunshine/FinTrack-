@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack | Money Management</title>
+    <link rel="icon" type="image/x-icon" href="static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+        [data-aos="fade-up"] {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        [data-aos="fade-up"].aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-md fixed w-full z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i data-feather="dollar-sign" class="h-8 w-8 text-primary-600 dark:text-primary-400"></i>
+                        <span class="ml-2 text-xl font-bold text-gray-900 dark:text-white">FinTrack</span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center md:space-x-4">
+                    <a href="#" class="px-3 py-2 rounded-md text-sm font-medium bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-200">Dashboard</a>
+                    <a href="#income" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Income</a>
+                    <a href="#expenses" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Expenses</a>
+                    <a href="#savings" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Savings</a>
+                    <a href="#reports" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Reports</a>
+                </div>
+                <div class="flex items-center">
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i data-feather="moon" id="theme-icon" class="h-5 w-5 text-gray-700 dark:text-gray-300"></i>
+                    </button>
+                    <button class="ml-2 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i data-feather="settings" class="h-5 w-5 text-gray-700 dark:text-gray-300"></i>
+                    </button>
+                    <div class="ml-3 relative">
+                        <div>
+                            <button class="flex items-center text-sm rounded-full focus:outline-none">
+                                <img class="h-8 w-8 rounded-full" src="static/42.jpg" alt="">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20 pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- Dashboard Header -->
+        <div class="mb-8" data-aos="fade-up">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
+            <p class="mt-2 text-gray-600 dark:text-gray-400">Welcome back! Here's your financial overview.</p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Income Card -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 card-hover transition-all" data-aos="fade-up" data-aos-delay="50">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Total Income</p>
+                        <h3 class="mt-1 text-2xl font-bold text-gray-900 dark:text-white">£1,310.40</h3>
+                        <p class="mt-1 text-sm text-green-600 dark:text-green-400">+£896.40 this month</p>
+                    </div>
+                    <div class="bg-green-100 dark:bg-green-900 p-3 rounded-full">
+                        <i data-feather="trending-up" class="h-6 w-6 text-green-600 dark:text-green-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expenses Card -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 card-hover transition-all" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Total Expenses</p>
+                        <h3 class="mt-1 text-2xl font-bold text-gray-900 dark:text-white">£849.58</h3>
+                        <p class="mt-1 text-sm text-red-600 dark:text-red-400">-£649.58 fixed</p>
+                    </div>
+                    <div class="bg-red-100 dark:bg-red-900 p-3 rounded-full">
+                        <i data-feather="trending-down" class="h-6 w-6 text-red-600 dark:text-red-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Savings Card -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 card-hover transition-all" data-aos="fade-up" data-aos-delay="150">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Total Savings</p>
+                        <h3 class="mt-1 text-2xl font-bold text-gray-900 dark:text-white">£450.00</h3>
+                        <p class="mt-1 text-sm text-blue-600 dark:text-blue-400">71% of goal</p>
+                    </div>
+                    <div class="bg-blue-100 dark:bg-blue-900 p-3 rounded-full">
+                        <i data-feather="piggy-bank" class="h-6 w-6 text-blue-600 dark:text-blue-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Balance Card -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 card-hover transition-all" data-aos="fade-up" data-aos-delay="200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Net Balance</p>
+                        <h3 class="mt-1 text-2xl font-bold text-gray-900 dark:text-white">£10.82</h3>
+                        <p class="mt-1 text-sm text-yellow-600 dark:text-yellow-400">£2.70 weekly</p>
+                    </div>
+                    <div class="bg-yellow-100 dark:bg-yellow-900 p-3 rounded-full">
+                        <i data-feather="dollar-sign" class="h-6 w-6 text-yellow-600 dark:text-yellow-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ... (rest of your HTML stays the same, no path changes needed for CDNs) ... -->
+
+</body>
+</html>
